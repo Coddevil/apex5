@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GloboGo — We turn your travel dreams into unforgettable worldwide adventures.</title>
+  <meta name="description" content="GloboGo — Premium travel experiences. Cinematic landing built with HTML, CSS & JS."/>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body data-theme="nature">
+
+  <!-- ========= VIDEO HERO & OVERLAYS ========= -->
+  <div class="video-hero">
+    <!-- Video (uses local path you provided) -->
+    <video id="bgVideo" class="bg-video" src="assets/bg.mp4" autoplay muted loop playsinline preload="metadata"></video>
+
+    <!-- soft dream blur + bright effect overlay -->
+    <div class="video-overlay"></div>
+
+    <!-- decorative parallax layers -->
+    <div class="hero-layers">
+      <div class="layer layer-1" data-depth="0.12"></div>
+      <div class="layer layer-2" data-depth="0.06"></div>
+    </div>
+
+    <!-- nav & brand -->
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="logo"><span class="g">Globo</span>Go</div>
+        <div class="tagline">We turn your travel dreams into unforgettable worldwide adventures.</div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn" data-target="home">Home</button>
+        <button class="nav-btn" data-target="destinations">Destinations</button>
+        <button class="nav-btn" data-target="packages">Packages</button>
+        <button class="nav-btn" data-target="testimonials">Testimonials</button>
+        <button class="nav-btn" data-target="about">About</button>
+        <button class="nav-btn cta" data-target="contact">Book Now</button>
+      </nav>
+
+      <!-- floating cart icon -->
+      <div id="cartTrigger" class="cart-trigger" aria-label="Open cart" title="Cart">
+        <svg viewBox="0 0 24 24" class="cart-icon" aria-hidden>
+          <path fill="currentColor" d="M7 4h-2l-1 2h2l2 8h8l2-6H9"></path>
+        </svg>
+        <span id="cartCount" class="cart-count">0</span>
+      </div>
+    </header>
+
+    <!-- HERO CONTENT -->
+    <main id="home" class="section hero-section">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="title-plate glass">
+            <svg class="title-svg" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid">
+              <defs>
+                <linearGradient id="gG" x1="0" x2="1">
+                  <stop offset="0" stop-color="#33a062"/>
+                  <stop offset="1" stop-color="#8ad39b"/>
+                </linearGradient>
+                <filter id="glowG">
+                  <feGaussianBlur stdDeviation="6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <text id="svgTitle" x="50%" y="60%" text-anchor="middle" font-family="Poppins, Inter, sans-serif" font-weight="700" font-size="48" fill="url(#gG)" filter="url(#glowG)"></text>
+            </svg>
+
+            <p class="lead">Curated tours, seamless bookings, and cinematic travel experiences — designed for explorers who want more than a trip.</p>
+
+            <div class="hero-ctas">
+              <button class="btn btn-primary" id="ctaExplore" data-magnetic>Explore Packages</button>
+              <button class="btn btn-ghost" id="ctaDest" data-magnetic>Top Destinations</button>
+            </div>
+          </div>
+
+          <div class="metrics glass small">
+            <div><strong>10+</strong><span>Signature Packages</span></div>
+            <div><strong>50+</strong><span>Destinations</span></div>
+            <div><strong>99%</strong><span>Happy Travelers</span></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="showcase">
+            <div class="card card-1 glass" data-tilt>
+              <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/15/6d/d6/paris.jpg?w=1400&h=1400&s=1" alt="Paris preview" />
+              <div class="card-badge">Featured: Paris</div>
+            </div>
+            <div class="card card-2 glass" data-tilt style="background-image: url('https://hotel.report/assets/pages/24675/article_image/2023-12-31-20231231-eco-luxury-travel.jpg'); background-size: cover; background-position: center;">
+  <div class="card-mini glass">Eco-Luxury</div>
+</div>
+<div class="card card-3 glass" data-tilt style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5ENWaL8OG0fH6KuuGs36O4UmJYAr8l0X6yQ&s'); background-size: cover; background-position: center;">
+  <div class="card-mini glass">Adventure & Culture</div>
+</div>
+          </div>
+
+          <div class="note glass small">Tip: Hover cards & move your cursor for tilt + magnetic button demos.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========= SPA SECTIONS ========= -->
+  <div id="app" class="app-root">
+
+    <!-- Destinations -->
+    <section id="destinations" class="section panel glass" aria-hidden="true">
+      <div class="section-head">
+        <h2>Top Destinations</h2>
+        <p>Handpicked places that spark the soul — seasonal highlights curated by GloboGo.</p>
+      </div>
+      <div class="dest-grid">
+        <!-- 10 items are shown in Packages; this is a small highlight list -->
+        <article class="dest-card glass">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/15/6d/d6/paris.jpg?w=1400&h=1400&s=1" alt="Paris"/>
+          <h4>Paris, France</h4>
+          <p>City of lights, art & romance.</p>
+        </article>
+        <article class="dest-card glass">
+          <img src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/gettyimages-1390815938?_a=BAVAZGID0" alt="Japan"/>
+          <h4>Japan</h4>
+          <p>Tradition meets modern wonder.</p>
+        </article>
+        <article class="dest-card glass">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQMAn_WND-HyQhmnkdmS7dFJ-xYFDt1srR4w&s" alt="Maldives"/>
+          <h4>Maldives</h4>
+          <p>Tropical overwater paradise.</p>
+        </article>
+        <article class="dest-card glass">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQO6U7D0MxuE2TwSl0FUZLDmspninaEKlvkFQ&s" alt="Dubai"/>
+          <h4>Dubai</h4>
+          <p>Luxury, skyline & desert adventures.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Packages (10) -->
+    <section id="packages" class="section panel glass" aria-hidden="true">
+      <div class="section-head">
+        <h2>Signature Packages</h2>
+        <p>Select a package and add to your cart — customize later at checkout.</p>
+      </div>
+
+      <div class="packages-grid">
+        <!-- Each .package-card contains dataset used by JS (id, name, price) -->
+       <!-- 1 — Paris Romantic Escape (5 days) -->
+<article class="package-card glass" data-id="p1" data-name="Paris Romantic Escape" data-price="185000" data-rating="4.8" data-reviews="412">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d" alt="Eiffel Tower, Paris">
+  <div class="pkg-body">
+    <h3>Paris Romantic Escape</h3>
+    <p class="meta">5 days • Eiffel Tower & Seine Cruise</p>
+    <p class="desc">A fairytale experience of art, culture, romance, wine and sunsets.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹151,700</div>
+        <div class="old-price">₹185,000</div>
+      </div>
+      <div class="rating">★ 4.8 <span class="small">(412)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 2 — Japan Cultural Journey (7 days) -->
+<article class="package-card glass" data-id="p2" data-name="Japan Cultural Journey" data-price="235000" data-rating="4.9" data-reviews="387">
+  <div class="discount-badge">12% OFF</div>
+  <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="Shibuya Crossing, Tokyo">
+  <div class="pkg-body">
+    <h3>Japan Cultural Journey</h3>
+    <p class="meta">7 days • Tokyo, Kyoto & Shrines</p>
+    <p class="desc">A perfect blend of tradition, temples, cherry blossoms and neon lights.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹206,800</div>
+        <div class="old-price">₹235,000</div>
+      </div>
+      <div class="rating">★ 4.9 <span class="small">(387)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 3 — Maldives Island Retreat (6 days) -->
+<article class="package-card glass" data-id="p3" data-name="Maldives Island Retreat" data-price="280000" data-rating="4.7" data-reviews="265">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Maldives water villa">
+  <div class="pkg-body">
+    <h3>Maldives Island Retreat</h3>
+    <p class="meta">6 days • Overwater Villas</p>
+    <p class="desc">Crystal lagoons, private villas, white sands and luxury dining.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹224,000</div>
+        <div class="old-price">₹280,000</div>
+      </div>
+      <div class="rating">★ 4.7 <span class="small">(265)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 4 — Dubai Luxury Escape (5 days) -->
+<article class="package-card glass" data-id="p4" data-name="Dubai Luxury Escape" data-price="115000" data-rating="4.6" data-reviews="501">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://images.unsplash.com/photo-1505765053012-1f7a8b4f8c61" alt="Burj Khalifa, Dubai">
+  <div class="pkg-body">
+    <h3>Dubai Luxury Escape</h3>
+    <p class="meta">5 days • Desert Safari & Burj Khalifa</p>
+    <p class="desc">Premium hotels, luxury yachts, desert adventures and nightlife.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹97,750</div>
+        <div class="old-price">₹115,000</div>
+      </div>
+      <div class="rating">★ 4.6 <span class="small">(501)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 5 — Bali Soul Journey (6 days) -->
+<article class="package-card glass" data-id="p5" data-name="Bali Soul Journey" data-price="95000" data-rating="4.5" data-reviews="324">
+  <div class="discount-badge">21% OFF</div>
+  <img src="https://images.unsplash.com/photo-1505765053012-1f7a8b4f8c61?ixlib=rb-4.0.3&q=80&w=1600&auto=format&fit=crop&crop=entropy" alt="Bali rice terraces">
+  <div class="pkg-body">
+    <h3>Bali Soul Journey</h3>
+    <p class="meta">6 days • Yoga & beaches</p>
+    <p class="desc">Spiritual retreats, rice terraces, and island life.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹75,050</div>
+        <div class="old-price">₹95,000</div>
+      </div>
+      <div class="rating">★ 4.5 <span class="small">(324)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 6 — Swiss Alpine Escape (7 days) -->
+<article class="package-card glass" data-id="p6" data-name="Swiss Alpine Escape" data-price="290000" data-rating="4.8" data-reviews="198">
+  <div class="discount-badge">10% OFF</div>
+  <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Swiss Alps">
+  <div class="pkg-body">
+    <h3>Swiss Alpine Escape</h3>
+    <p class="meta">7 days • Mountains & lakes</p>
+    <p class="desc">Alpine trails, cozy chalets and scenic railways.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹261,000</div>
+        <div class="old-price">₹290,000</div>
+      </div>
+      <div class="rating">★ 4.8 <span class="small">(198)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 7 — New York City Break (4 days) -->
+<article class="package-card glass" data-id="p7" data-name="New York City Break" data-price="270000" data-rating="4.6" data-reviews="410">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://images.unsplash.com/photo-1543034384-4cf4b5d9f6e7" alt="Times Square, New York">
+  <div class="pkg-body">
+    <h3>New York City Break</h3>
+    <p class="meta">4 days • City highlights</p>
+    <p class="desc">Food, skyline, and cultural hotspots — fast city getaway.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹229,500</div>
+        <div class="old-price">₹270,000</div>
+      </div>
+      <div class="rating">★ 4.6 <span class="small">(410)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 8 — Singapore Urban Escape (5 days) -->
+<article class="package-card glass" data-id="p8" data-name="Singapore Urban Escape" data-price="130000" data-rating="4.5" data-reviews="289">
+  <div class="discount-badge">10% OFF</div>
+  <img src="https://images.unsplash.com/photo-1503190177926-092a3d6f3c6b" alt="Marina Bay Sands, Singapore">
+  <div class="pkg-body">
+    <h3>Singapore Urban Escape</h3>
+    <p class="meta">5 days • Gardens & city</p>
+    <p class="desc">Urban gardens, culinary wonders and city tours.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹117,000</div>
+        <div class="old-price">₹130,000</div>
+      </div>
+      <div class="rating">★ 4.5 <span class="small">(289)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 9 — Turkey Cultural Routes (6 days) -->
+<article class="package-card glass" data-id="p9" data-name="Turkey Cultural Routes" data-price="140000" data-rating="4.6" data-reviews="176">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://images.unsplash.com/photo-1505765053012-1f7a8b4f8c61" alt="Cappadocia, Turkey">
+  <div class="pkg-body">
+    <h3>Turkey Cultural Routes</h3>
+    <p class="meta">6 days • Istanbul & Cappadocia</p>
+    <p class="desc">Ancient sites, bazaars, hot air balloons and coastal drives.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹114,800</div>
+        <div class="old-price">₹140,000</div>
+      </div>
+      <div class="rating">★ 4.6 <span class="small">(176)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- 10 — Egypt Explorer (7 days) -->
+<article class="package-card glass" data-id="p10" data-name="Egypt Explorer" data-price="150000" data-rating="4.5" data-reviews="143">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://images.unsplash.com/photo-1518820796312-7f7a8c0d2f5f" alt="Pyramids of Giza, Egypt">
+  <div class="pkg-body">
+    <h3>Egypt Explorer</h3>
+    <p class="meta">7 days • Pyramids & Nile</p>
+    <p class="desc">Ancient wonders and river cruises — history brought to life.</p>
+    <div class="pkg-foot">
+      <div class="price-box">
+        <div class="price">₹120,000</div>
+        <div class="old-price">₹150,000</div>
+      </div>
+      <div class="rating">★ 4.5 <span class="small">(143)</span></div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p11" data-name="Thailand Island Tour" data-price="65000" data-rating="4.6" data-reviews="254">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://media.cnn.com/api/v1/images/stellar/prod/180626121542-10-spectacular-coastlines-andaman-coast.jpg?q=w_1110,c_fill">
+  <div class="pkg-body">
+    <h3>Thailand Island Tour</h3>
+    <p class="meta">6 days • Beaches & Island Hopping</p>
+    <p class="desc">Phi Phi, Maya Bay, temples & nightlife.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹52,000</div><div class="old-price">₹65,000</div></div>
+      <div class="rating">★ 4.6 (254)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p12" data-name="Italy Grand Explorer" data-price="260000" data-rating="4.8" data-reviews="312">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://cdn.mos.cms.futurecdn.net/BiNbcY5fXy9Lra47jqHKGK-1200-80.jpg">
+  <div class="pkg-body">
+    <h3>Italy Grand Explorer</h3>
+    <p class="meta">7 days • Rome, Florence & Venice</p>
+    <p class="desc">Colosseum, Vatican, canals & culture.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹221,000</div><div class="old-price">₹260,000</div></div>
+      <div class="rating">★ 4.8 (312)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p13" data-name="Spain Sun & Culture Tour" data-price="180000" data-rating="4.7" data-reviews="298">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/03/e3/7d/a-stroll-down-la-rambla.jpg?w=1400&h=1400&s=1">
+  <div class="pkg-body">
+    <h3>Spain Sun & Culture Tour</h3>
+    <p class="meta">6 days • Barcelona & Madrid</p>
+    <p class="desc">Gaudi marvels, beaches & royal sights.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹147,600</div><div class="old-price">₹180,000</div></div>
+      <div class="rating">★ 4.7 (298)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p14" data-name="Australia Adventure Trails" data-price="320000" data-rating="4.8" data-reviews="276">
+  <div class="discount-badge">14% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/93/a7/be/sydney-opera-house.jpg?w=900&h=500&s=1">
+  <div class="pkg-body">
+    <h3>Australia Adventure Trails</h3>
+    <p class="meta">7 days • Sydney, Gold Coast, Brisbane</p>
+    <p class="desc">Opera House, wildlife & beaches.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹275,200</div><div class="old-price">₹320,000</div></div>
+      <div class="rating">★ 4.8 (276)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p15" data-name="Vietnam Scenic Landscapes" data-price="85000" data-rating="4.6" data-reviews="189">
+  <div class="discount-badge">12% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/2a/9d/51/hang-gai-05.jpg?w=900&h=500&s=1">
+  <div class="pkg-body">
+    <h3>Vietnam Scenic Landscapes</h3>
+    <p class="meta">5 days • Hanoi, Halong, Ninh Binh</p>
+    <p class="desc">Mountains, caves & cruises.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹74,800</div><div class="old-price">₹85,000</div></div>
+      <div class="rating">★ 4.6 (189)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p16" data-name="China Heritage Expedition" data-price="150000" data-rating="4.5" data-reviews="245">
+  <div class="discount-badge">10% OFF</div>
+  <img src="https://wheelchairtravel.org/content/images/wp-content/uploads/2015/09/forbidden-city-feature-onsite.jpg">
+  <div class="pkg-body">
+    <h3>China Heritage Expedition</h3>
+    <p class="meta">6 days • Beijing & Shanghai</p>
+    <p class="desc">Great Wall, palace & skylines.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹135,000</div><div class="old-price">₹150,000</div></div>
+      <div class="rating">★ 4.5 (245)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p17" data-name="Canada Rockies Escape" data-price="300000" data-rating="4.8" data-reviews="267">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/0a/c9/96/caption.jpg?w=900&h=500&s=1">
+  <div class="pkg-body">
+    <h3>Canada Rockies Escape</h3>
+    <p class="meta">7 days • Vancouver, Banff, Calgary</p>
+    <p class="desc">Lakes, mountains & wilderness.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹255,000</div><div class="old-price">₹300,000</div></div>
+      <div class="rating">★ 4.8 (267)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p18" data-name="Russia Imperial Circuit" data-price="220000" data-rating="4.6" data-reviews="198">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://mf.b37mrtl.ru/rbthmedia/images/2023.01/original/63c5373e0fc867310d57243b.jpg">
+  <div class="pkg-body">
+    <h3>Russia Imperial Circuit</h3>
+    <p class="meta">6 days • Moscow & St. Petersburg</p>
+    <p class="desc">Kremlin, palaces & museums.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹180,400</div><div class="old-price">₹220,000</div></div>
+      <div class="rating">★ 4.6 (198)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p19" data-name="South Africa Safari Adventure" data-price="270000" data-rating="4.8" data-reviews="321">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://www.tripsavvy.com/thmb/HjmUlkA9tL6mdwmmfFbJWtyafeg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-476602073-aacbdf65339e40ffa343ad2bdcc4357a.jpg">
+  <div class="pkg-body">
+    <h3>South Africa Safari Adventure</h3>
+    <p class="meta">7 days • Cape Town, Kruger</p>
+    <p class="desc">Wildlife, cliffs & penguins.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹216,000</div><div class="old-price">₹270,000</div></div>
+      <div class="rating">★ 4.8 (321)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<article class="package-card glass" data-id="p20" data-name="Brazil Tropical Discovery" data-price="180000" data-rating="4.7" data-reviews="203">
+  <div class="discount-badge">16% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/57/8a/96/copacabana.jpg?w=900&h=500&s=1">
+  <div class="pkg-body">
+    <h3>Brazil Tropical Discovery</h3>
+    <p class="meta">6 days • Rio de Janeiro</p>
+    <p class="desc">Beaches, Christ statue & nightlife.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹151,200</div><div class="old-price">₹180,000</div></div>
+      <div class="rating">★ 4.7 (203)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p21 — Greece Island Odyssey -->
+<article class="package-card glass" data-id="p21" data-name="Greece Island Odyssey" data-price="160000" data-rating="4.8" data-reviews="276">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://media.istockphoto.com/id/541132240/photo/oia-at-sunset.jpg?s=612x612&w=0&k=20&c=kql4X3tMkOmYsa4PX45WK7-vHzpOk__IeAaHiz4VfyA=">
+  <div class="pkg-body">
+    <h3>Greece Island Odyssey</h3>
+    <p class="meta">6 days • Santorini & Athens</p>
+    <p class="desc">Sunsets, beaches & ancient wonders.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹131,200</div><div class="old-price">₹160,000</div></div>
+      <div class="rating">★ 4.8 (276)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p22 — Indonesia Komodo Adventure -->
+<article class="package-card glass" data-id="p22" data-name="Indonesia Komodo Adventure" data-price="90000" data-rating="4.7" data-reviews="188">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/d2/7f/fc/setelah-puluhan-tahun.jpg?w=1200&h=1200&s=1">
+  <div class="pkg-body">
+    <h3>Indonesia Komodo Adventure</h3>
+    <p class="meta">5 days • Komodo & Padar Island</p>
+    <p class="desc">Dragons, pink beaches & hiking.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹76,500</div><div class="old-price">₹90,000</div></div>
+      <div class="rating">★ 4.7 (188)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p23 — Nepal Himalayan Escape -->
+<article class="package-card glass" data-id="p23" data-name="Nepal Himalayan Escape" data-price="75000" data-rating="4.6" data-reviews="229">
+  <div class="discount-badge">12% OFF</div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmMzWTkaVPEst9iN4HPiIt7h3knf-tsItSNQ&s">
+  <div class="pkg-body">
+    <h3>Nepal Himalayan Escape</h3>
+    <p class="meta">6 days • Kathmandu & Pokhara</p>
+    <p class="desc">Temples, lakes & Himalayan sunrise.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹66,000</div><div class="old-price">₹75,000</div></div>
+      <div class="rating">★ 4.6 (229)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p24 — Sri Lanka Cultural & Beach Tour -->
+<article class="package-card glass" data-id="p24" data-name="Sri Lanka Cultural & Beach Tour" data-price="85000" data-rating="4.6" data-reviews="301">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/ed/85/6b/um-palacio-no-topo-da.jpg?w=900&h=500&s=1">
+  <div class="pkg-body">
+    <h3>Sri Lanka Cultural & Beach Tour</h3>
+    <p class="meta">6 days • Kandy, Ella & Galle</p>
+    <p class="desc">Beaches, trains & heritage sites.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹72,250</div><div class="old-price">₹85,000</div></div>
+      <div class="rating">★ 4.6 (301)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p25 — China Guilin Karst Scenic Tour -->
+<article class="package-card glass" data-id="p25" data-name="China Guilin Karst Scenic Tour" data-price="65000" data-rating="4.5" data-reviews="174">
+  <div class="discount-badge">11% OFF</div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwYOZ8RusnknviiaLaZI1xFO2PTSCSfUeqJg&s">
+  <div class="pkg-body">
+    <h3>China Guilin Karst Scenic Tour</h3>
+    <p class="meta">5 days • Guilin & Yangshuo</p>
+    <p class="desc">Karst peaks, rivers & caves.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹57,850</div><div class="old-price">₹65,000</div></div>
+      <div class="rating">★ 4.5 (174)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p26 — USA West Coast Highlights -->
+<article class="package-card glass" data-id="p26" data-name="USA West Coast Highlights" data-price="350000" data-rating="4.7" data-reviews="410">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzsa39Ct_wlG-0JAPqMIuZOyiJisvdO_Df_Q&s">
+  <div class="pkg-body">
+    <h3>USA West Coast Highlights</h3>
+    <p class="meta">7 days • SF, Vegas, Grand Canyon</p>
+    <p class="desc">Bridges, deserts & beaches.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹280,000</div><div class="old-price">₹350,000</div></div>
+      <div class="rating">★ 4.7 (410)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p27 — UAE Abu Dhabi Royal Tour -->
+<article class="package-card glass" data-id="p27" data-name="UAE Abu Dhabi Royal Tour" data-price="120000" data-rating="4.8" data-reviews="233">
+  <div class="discount-badge">10% OFF</div>
+  <img src="https://d2rdhxfof4qmbb.cloudfront.net/wp-content/uploads/2023/12/abu-dhabi-7897835_1280-1-1024x613.jpg">
+  <div class="pkg-body">
+    <h3>UAE Abu Dhabi Royal Tour</h3>
+    <p class="meta">5 days • Mosque, Ferrari World</p>
+    <p class="desc">Luxury, architecture & theme parks.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹108,000</div><div class="old-price">₹120,000</div></div>
+      <div class="rating">★ 4.8 (233)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p28 — Qatar Desert & City Experience -->
+<article class="package-card glass" data-id="p28" data-name="Qatar Desert & City Experience" data-price="90000" data-rating="4.6" data-reviews="192">
+  <div class="discount-badge">14% OFF</div>
+  <img src="https://www.sarayacorniche.com/medias/attraction/big/18/corniche1.jpg">
+  <div class="pkg-body">
+    <h3>Qatar Desert & City Experience</h3>
+    <p class="meta">5 days • Doha & Desert Safari</p>
+    <p class="desc">Culture, skyline & sand dunes.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹77,400</div><div class="old-price">₹90,000</div></div>
+      <div class="rating">★ 4.6 (192)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p29 — Kenya Wildlife Big 5 Safari -->
+<article class="package-card glass" data-id="p29" data-name="Kenya Wildlife Big 5 Safari" data-price="140000" data-rating="4.8" data-reviews="271">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://media.gettyimages.com/id/2135031497/photo/aerial-view-of-nairobi-downtown-kenya.jpg?s=612x612&w=gi&k=20&c=UaodniraTpjYdnj4RutoQ0OgRMx-ue9yKLb9iLH0_eY=">
+  <div class="pkg-body">
+    <h3>Kenya Wildlife Big 5 Safari</h3>
+    <p class="meta">6 days • Nairobi & Maasai Mara</p>
+    <p class="desc">Safari, wildlife & nature.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹114,800</div><div class="old-price">₹140,000</div></div>
+      <div class="rating">★ 4.8 (271)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p30 — South Korea K-Drama Tour -->
+<article class="package-card glass" data-id="p30" data-name="South Korea K-Drama Tour" data-price="110000" data-rating="4.7" data-reviews="244">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKiLYsJbITDods6iMe-71zfUWpxJLH530_Rg&s">
+  <div class="pkg-body">
+    <h3>South Korea K-Drama Tour</h3>
+    <p class="meta">6 days • Seoul & Busan</p>
+    <p class="desc">Palaces, street food & filming spots.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹93,500</div><div class="old-price">₹110,000</div></div>
+      <div class="rating">★ 4.7 (244)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p31 — New Zealand Scenic Drive -->
+<article class="package-card glass" data-id="p31" data-name="New Zealand Scenic Drive" data-price="320000" data-rating="4.8" data-reviews="255">
+  <div class="discount-badge">15% OFF</div>
+  <img src="https://www.newzealand.com/assets/externally-managed-assets/tbd-assets/tbd-folder-10099726/img-1741659564-5077-402405-tbd-asset__aWxvdmVrZWxseQo_CropResizeWzk0MCw1MzAsOTAsImpwZyJd.jpg">
+  <div class="pkg-body">
+    <h3>New Zealand Scenic Drive</h3>
+    <p class="meta">7 days • Auckland, Rotorua & Queenstown</p>
+    <p class="desc">Lakes, mountains & adventure rides.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹272,000</div><div class="old-price">₹320,000</div></div>
+      <div class="rating">★ 4.8 (255)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p32 — Iceland Northern Lights Drive -->
+<article class="package-card glass" data-id="p32" data-name="Iceland Northern Lights Drive" data-price="300000" data-rating="4.9" data-reviews="198">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://cdn.britannica.com/71/73371-050-9DFAEC1E/Reykjavik-Iceland.jpg">
+  <div class="pkg-body">
+    <h3>Iceland Northern Lights Drive</h3>
+    <p class="meta">6 days • Reykjavik & Black Beaches</p>
+    <p class="desc">Volcanoes, ice caves & aurora nights.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹240,000</div><div class="old-price">₹300,000</div></div>
+      <div class="rating">★ 4.9 (198)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p33 — Mauritius Beach Paradise -->
+<article class="package-card glass" data-id="p33" data-name="Mauritius Beach Paradise" data-price="140000" data-rating="4.7" data-reviews="164">
+  <div class="discount-badge">18% OFF</div>
+  <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/44/c5/26/long-beach-2.jpg?w=1200&h=-1&s=1">
+  <div class="pkg-body">
+    <h3>Mauritius Beach Paradise</h3>
+    <p class="meta">5 days • Beaches, Lagoons & Peaks</p>
+    <p class="desc">Crystal waters & lush tropical escapes.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹114,800</div><div class="old-price">₹140,000</div></div>
+      <div class="rating">★ 4.7 (164)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p34 — Thailand Bangkok–Pattaya Combo -->
+<article class="package-card glass" data-id="p34" data-name="Thailand Bangkok–Pattaya Combo" data-price="60000" data-rating="4.5" data-reviews="287">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/06/fa/e1/ce.jpg">
+  <div class="pkg-body">
+    <h3>Thailand Bangkok–Pattaya Combo</h3>
+    <p class="meta">5 days • Palaces, Temples & Beaches</p>
+    <p class="desc">City life, markets & nightlife fun.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹48,000</div><div class="old-price">₹60,000</div></div>
+      <div class="rating">★ 4.5 (287)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+<!-- p35 — Europe 4-Country Highlights -->
+<article class="package-card glass" data-id="p35" data-name="Europe 4-Country Highlights" data-price="420000" data-rating="4.9" data-reviews="330">
+  <div class="discount-badge">20% OFF</div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT378QqWNo2refz41_kNiTyw0HT2LMN0Rg62Q&s">
+  <div class="pkg-body">
+    <h3>Europe 4-Country Highlights</h3>
+    <p class="meta">10 days • France, Belgium, Netherlands, Italy</p>
+    <p class="desc">Castles, canals, Alps & ancient cities.</p>
+    <div class="pkg-foot">
+      <div class="price-box"><div class="price">₹336,000</div><div class="old-price">₹420,000</div></div>
+      <div class="rating">★ 4.9 (330)</div>
+      <button class="btn add-cart">Add to cart</button>
+    </div>
+  </div>
+</article>
+
+      </div>
+    </section>
+
+    <!-- Testimonials (6) -->
+    <section id="testimonials" class="section panel glass" aria-hidden="true">
+      <div class="section-head">
+        <h2>Traveler Stories</h2>
+        <p>Real moments from real explorers — curated testimonials.</p>
+      </div>
+<div class="testi-grid">
+  <blockquote class="testi glass">
+    <p>“GloboGo made our honeymoon magical — from planning to surprises on the way.”</p>
+    <cite>— Aisha, Dubai</cite>
+  </blockquote>
+
+  <blockquote class="testi glass">
+    <p>“The Maldives trip felt like a dream come true. Service was top-tier.”</p>
+    <cite>— Rahul, Mumbai</cite>
+  </blockquote>
+
+  <blockquote class="testi glass">
+    <p>“Paris itinerary was thoughtful and perfectly timed.”</p>
+    <cite>— Maria, Rome</cite>
+  </blockquote>
+
+  <blockquote class="testi glass">
+    <p>“Bali retreat refreshed our entire team — excellent experience.”</p>
+    <cite>— Team Nova</cite>
+  </blockquote>
+
+  <blockquote class="testi glass">
+    <p>“Switzerland alpine trip had flawless logistics — highly recommended.”</p>
+    <cite>— Jonas, Zurich</cite>
+  </blockquote>
+
+  <blockquote class="testi glass">
+    <p>“Egypt Explorer gave me history, adventure and stories to tell.”</p>
+    <cite>— Omar, Cairo</cite>
+  </blockquote>
+</div>
+
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section panel glass" aria-hidden="true">
+      <div class="section-head">
+        <h2>About GloboGo</h2>
+        <p>GloboGo crafts meaningful travel: sustainable partners, local guides, and curated routes that respect people and places.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass">
+          <h4>Our Promise</h4>
+          <p>Ethical travel, transparent pricing, and unforgettable experiences.</p>
+        </div>
+        <div class="about-card glass">
+          <h4>Our Team</h4>
+          <p>Travel experts, UX designers, and logistic partners — ready to serve.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Booking -->
+    <section id="contact" class="section panel glass" aria-hidden="true">
+      <div class="section-head">
+        <h2>Book Your Adventure</h2>
+        <p>Tell us a bit about your dream trip and we'll handle the rest.</p>
+      </div>
+
+      <form id="contactForm" class="contact-form glass" novalidate>
+        <label>
+          Full name
+          <input name="name" type="text" required minlength="2" placeholder="Your name" />
+        </label>
+
+        <label>
+          Email
+          <input name="email" type="email" required placeholder="you@example.com" />
+        </label>
+
+        <label>
+          Preferred Destination
+          <select name="dest" required>
+            <option value="">Choose</option>
+            <option>Paris</option><option>Japan</option><option>Maldives</option><option>Dubai</option><option>Bali</option>
+            <option>Switzerland</option><option>New York</option><option>Singapore</option><option>Turkey</option><option>Egypt</option>
+          </select>
+        </label>
+
+        <label>
+          Message
+          <textarea name="message" required minlength="10" placeholder="Tell us what you'd love to do"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send Request</button>
+          <button type="reset" class="btn btn-ghost">Reset</button>
+        </div>
+
+        <div id="formStatus" class="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+
+  </div><!-- /app -->
+
+  <!-- Slide-out Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header glass">
+      <h4>Your Cart</h4>
+      <button id="closeCart" class="btn btn-plain" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer glass">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <div class="cart-actions">
+        <button id="checkoutBtn" class="btn btn-primary">Checkout</button>
+        <button id="clearCart" class="btn btn-ghost">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast container (bottom-left) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Accessible skip/link helpers -->
+  <a href="#home" class="sr-only-focusable">Skip to home</a>
+
+  <!-- Footer -->
+  <footer class="site-footer glass small">
+    <div>© <strong>GloboGo</strong> 2025 · Crafted by Prathap B for ApexPlanet Internship</div>
+  </footer>
+
+  <!-- Script (will be delivered next) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
